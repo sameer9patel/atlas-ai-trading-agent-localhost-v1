@@ -1,0 +1,273 @@
+/* strategy_report.css - Institutional Strategy-Wise Performance & Status Reporting Styling */
+
+.metrics-5 {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 13px !important;
+  margin-bottom: 20px !important;
+}
+
+.paper-strat-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 14px 0;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.paper-strat-filter-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #1e293b;
+  background: transparent;
+  color: #94a3b8;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.paper-strat-filter-pill:hover {
+  background: rgba(30, 41, 59, 0.7);
+  color: #f8fafc;
+}
+
+.paper-strat-filter-pill.active {
+  background: #1e3a5f !important;
+  color: #38bdf8 !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+}
+
+.strat-report-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 99998;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.strat-report-modal.active {
+  display: flex;
+}
+
+.strat-report-dialog {
+  background: #090e17;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  width: 96%;
+  max-width: 1280px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(56, 189, 248, 0.2);
+  overflow: hidden;
+}
+
+.strat-report-header {
+  padding: 18px 24px;
+  background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 100%);
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.strat-report-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* KPI Summary Grid */
+.strat-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.strat-kpi-card {
+  background: #0b1322;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.strat-kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.strat-kpi-card.fund::before { background: #facc15; }
+.strat-kpi-card.profit::before { background: #10b981; }
+.strat-kpi-card.loss::before { background: #ef4444; }
+.strat-kpi-card.charges::before { background: #f97316; }
+.strat-kpi-card.realized::before { background: #38bdf8; }
+.strat-kpi-card.net::before { background: #a855f7; }
+
+.strat-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.strat-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  margin-bottom: 4px;
+}
+
+.strat-kpi-sub {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Strategy Table */
+.strat-table-wrap {
+  background: #0b1322;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.strat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.strat-table th {
+  background: #0f172a;
+  color: #94a3b8;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid #1e293b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.strat-table td {
+  padding: 14px;
+  border-bottom: 1px solid #141f33;
+  color: #e2e8f0;
+  vertical-align: middle;
+}
+
+.strat-table tr:hover {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.strat-name-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.strat-name-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+.strat-category {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.badge-active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid #059669;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.badge-paused {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid #dc2626;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.badge-ready {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid #0284c7;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.val-green { color: #4ade80 !important; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.val-red { color: #f87171 !important; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.val-amber { color: #facc15 !important; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.val-cyan { color: #38bdf8 !important; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+/* In-Page Strategy Matrix Card (inside Tab Paper / Overview) */
+.inpage-strat-card {
+  background: #090e17;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.inpage-strat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1a2538;
+}
+
+/* Progress bar for fund allocation */
+.strat-fund-bar-wrap {
+  width: 100%;
+  background: #1e293b;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.strat-fund-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #facc15, #f59e0b);
+  border-radius: 3px;
+}
